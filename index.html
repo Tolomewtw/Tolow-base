@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0a08">
+  <meta name="description" content="Tolow's Base — discover films and enjoy cinema.">
+  <title>Tolow's Base | Cinema, Curated</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Tolow's Base home"><span class="brand-mark">T</span><span>TOLOW'S <b>BASE</b></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="home">Home</button>
+      <button class="nav-link" data-view="movies">Movies</button>
+      <button class="nav-link" data-view="my-list">My List <span id="list-count" class="count">0</span></button>
+    </nav>
+    <div class="top-actions">
+      <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search films..." autocomplete="off" aria-label="Search films"></label>
+      <button id="install-btn" class="outline-btn hidden" type="button">Install app</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="gold-dot"></span> THE COLLECTION · FEATURED</p>
+        <h1>Stories worth<br><em>staying in for.</em></h1>
+        <p class="hero-copy">A little less scrolling. A lot more cinema. Explore a curated collection of films and timeless stories.</p>
+        <div class="hero-actions">
+          <button id="explore-btn" class="gold-btn" type="button"><span>▶</span> Explore films</button>
+          <button id="hero-info-btn" class="ghost-btn" type="button">More information</button>
+        </div>
+        <p class="hero-note">YOUR PRIVATE CINEMA EXPERIENCE</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="art-ring"></div><div class="art-letter">T<span>.</span></div><div class="art-caption">THE ART OF<br>GREAT STORIES</div></div>
+    </section>
+
+    <section class="content-section" id="catalogue">
+      <div class="section-heading">
+        <div><p class="eyebrow">HANDPICKED FOR YOU</p><h2 id="section-title">Discover films</h2></div>
+        <div class="filters" id="filters" aria-label="Filter by genre">
+          <button class="filter-chip selected" data-genre="All">All</button>
+          <button class="filter-chip" data-genre="Drama">Drama</button>
+          <button class="filter-chip" data-genre="Adventure">Adventure</button>
+          <button class="filter-chip" data-genre="Comedy">Comedy</button>
+          <button class="filter-chip" data-genre="Documentary">Documentary</button>
+        </div>
+      </div>
+      <div id="movie-grid" class="movie-grid" aria-live="polite"></div>
+      <p id="empty-state" class="empty-state hidden">No films found. Try another title or category.</p>
+    </section>
+
+    <section class="info-strip">
+      <span class="info-icon">✦</span>
+      <div><strong>A growing home for great stories.</strong><p>This starter catalogue uses sample entries. Add films you have the rights to stream before sharing your app.</p></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">T</span><span>TOLOW'S <b>BASE</b></span></a><p>© <span id="year"></span> Tolow's Base. Made for movie lovers.</p><span class="footer-tag">CINEMA, CURATED.</span></footer>
+
+  <dialog id="movie-dialog" class="movie-dialog">
+    <button class="dialog-close" id="close-dialog" aria-label="Close">×</button>
+    <div id="dialog-art" class="dialog-art"></div>
+    <div class="dialog-body">
+      <p class="eyebrow" id="dialog-meta"></p>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-description" class="dialog-description"></p>
+      <div class="dialog-actions">
+        <button id="watch-btn" class="gold-btn" type="button">▶ Watch sample</button>
+        <button id="save-btn" class="outline-btn" type="button">＋ My List</button>
+      </div>
+      <p id="rights-note" class="rights-note">Sample player uses a short public-domain demo clip, not the film shown above.</p>
+      <video id="video-player" class="video-player hidden" controls playsinline preload="none">
+        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+        Your browser does not support video playback.
+      </video>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
