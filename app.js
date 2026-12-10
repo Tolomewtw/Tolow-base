@@ -9,6 +9,23 @@ const movies = [
   {id:8,title:"Ocean Keepers",year:2022,genre:"Documentary",rating:"Documentary",description:"Meet the communities protecting ocean habitats and the extraordinary life beneath the waves.",symbol:"O",colors:["#28536a","#0c1d2a"]}
 ];
 
+const API_KEY = '87ec2ca396ecd82e8ad08123aa4f3a44';
+const BASE_URL = 'https://themoviedb.org';
+
+async function searchMovies(query) {
+  const url = `${BASE_URL}/search/movie?api_key=${API_KEY}&query=${encodeURIComponent(query)}`;
+  
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    console.log(data.results); // Displays matching movies, posters, and overviews
+    displayMovies(data.results);
+  } catch (error) {
+    console.error('Error fetching movies:', error);
+  }
+}
+
+
 const grid = document.querySelector("#movie-grid");
 const searchInput = document.querySelector("#search");
 const emptyState = document.querySelector("#empty-state");
