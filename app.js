@@ -47,13 +47,69 @@ const closeDialogBtn = document.getElementById("close-dialog");
 const watchBtn = document.getElementById("watch-btn");
 const saveBtn = document.getElementById("save-btn");
 const videoPlayer = document.getElementById("video-player");
+const movieFrame = document.getElementById("movie-frame");
+
+let movieSources = [];
 const rightsNote = document.getElementById("rights-note");
 
 const listCount = document.getElementById("list-count");
 const exploreBtn = document.getElementById("explore-btn");
 const heroInfoBtn = document.getElementById("hero-info-btn");
 const installBtn = document.getElementById("install-btn");
+// LOAD AUTHORIZED MOVIE SOURCES
+async function loadMovieSources() {
+  try {
+    const response = await fetch("./movie_sources.json");
 
+    if (!response.ok) {
+      throw new Error("Movie sources unavailable");
+    }
+
+    const data = await response.json();
+    movieSources = Array.isArray(data.sources) ? data.sources : [];
+
+  } catch (error) {
+    console.error("Could not load movie sources:", error);
+    movieSources = [];
+  }
+}
+
+// OPEN AN AUTHORIZED MOVIE
+function openMovieSource(movieId) {
+  const source = movieSources.find(item =>
+    String(item.tmdb_id) === String(movieId) &&
+    item.rights_verified === true
+  );
+
+  if (!source || !movieFrame || !videoPlayer) {
+    if (rightsNote) {
+      rightsNote.textContent =
+        "No verified full-movie playback source is available for this title yet.";
+      rightsNote.classList.remove("hidden");
+    }
+    return;
+  }
+
+  let embedUrl = "";
+
+  if (source.type === "archive" && source.identifier) {
+    embedUrl = `https://archive.org/embed/${encodeURIComponent(source.identifier)}`;
+  }
+
+  if (source.type === "youtube" && source.video_id) {
+    embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(source.video_id)}`;
+  }
+
+  if (!embedUrl) return;
+
+  movieFrame.src = embedUrl;
+  videoPlayer.classList.remove("hidden");
+
+  if (rightsNote) {
+    rightsNote.textContent = "Playback provided by the authorized content source.";
+    rightsNote.classList.remove("hidden");
+  }
+}
 // 4. TMDB API REQUEST
 async function tmdb(endpoint, params = {}) {
   if (
@@ -284,6 +340,8 @@ function applyFilters() {
 }
 
 // 10. MOVIE DETAILS
+
+
 async function openMovie(movie) {
   currentMovie = movie;
 
@@ -295,9 +353,7 @@ async function openMovie(movie) {
   const rating = Number(movie.vote_average || 0).toFixed(1);
 
   dialogTitle.textContent = title;
-
-  dialogMeta.textContent =
-    `${year}  ·  ★ ${rating}/10`;
+  dialogMeta.textContent = `${year}  ·  ★ ${rating}/10`;
 
   dialogDescription.textContent =
     movie.overview || "No description available.";
@@ -318,18 +374,31 @@ async function openMovie(movie) {
 
   updateSaveButton();
 
+  // Stop any previously opened movie
   if (videoPlayer) {
-    videoPlayer.pause();
     videoPlayer.classList.add("hidden");
   }
 
-  if (watchBtn) watchBtn.classList.remove("hidden");
-  if (rightsNote) rightsNote.classList.remove("hidden");
+  if (movieFrame) {
+    movieFrame.src = "";
+  }
+
+  if (watchBtn) {
+    watchBtn.classList.remove("hidden");
+    watchBtn.textContent = "▶ Play Movie";
+  }
+
+  if (rightsNote) {
+    rightsNote.textContent =
+      "Full movie playback is available when a verified source is connected.";
+    rightsNote.classList.remove("hidden");
+  }
 
   if (movieDialog && !movieDialog.open) {
     movieDialog.showModal();
   }
 }
+
 
 // 11. MY LIST
 function saveMyList() {
@@ -555,6 +624,8 @@ if (installBtn) {
 // 17. START THE APP
 async function initializeApp() {
   updateListCount();
+
+  await loadMovieSources();
 
   try {
     await loadGenres();
