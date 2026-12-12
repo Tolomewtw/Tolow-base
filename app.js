@@ -75,41 +75,96 @@ async function loadMovieSources() {
 }
 
 // OPEN AN AUTHORIZED MOVIE
+
 function openMovieSource(movieId) {
   const source = movieSources.find(item =>
     String(item.tmdb_id) === String(movieId) &&
     item.rights_verified === true
   );
 
-  if (!source || !movieFrame || !videoPlayer) {
+  if (!source || !videoPlayer) {
     if (rightsNote) {
       rightsNote.textContent =
-        "No verified full-movie playback source is available for this title yet.";
+        "No verified full-movie playback source is available yet.";
       rightsNote.classList.remove("hidden");
     }
     return;
   }
 
+  // Stop any previous Commons video
+  const oldVideo = document.getElementById("commons-video");
+
+  if (oldVideo) {
+    oldVideo.pause();
+    oldVideo.remove();
+  }
+
+  // Wikimedia Commons direct video playback
+  if (source.type === "commons" && source.video_url) {
+    movieFrame.src = "";
+    movieFrame.classList.add("hidden");
+
+    const video = document.createElement("video");
+
+    video.id = "commons-video";
+    video.className = "video-player";
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+
+    const videoSource = document.createElement("source");
+    videoSource.src = source.video_url;
+    videoSource.type = "video/ogg";
+
+    video.appendChild(videoSource);
+    video.appendChild(
+      document.createTextNode(
+        "Your browser does not support this video format."
+      )
+    );
+
+    videoPlayer.appendChild(video);
+    videoPlayer.classList.remove("hidden");
+
+    video.play().catch(() => {
+      // User can press Play manually.
+    });
+
+    if (rightsNote) {
+      rightsNote.textContent = source.attribution || "Public-domain film via Wikimedia Commons.";
+      rightsNote.classList.remove("hidden");
+    }
+
+    return;
+  }
+
+  // Internet Archive or YouTube
   let embedUrl = "";
 
   if (source.type === "archive" && source.identifier) {
-    embedUrl = `https://archive.org/embed/${encodeURIComponent(source.identifier)}`;
+    embedUrl =
+      `https://archive.org/embed/${encodeURIComponent(source.identifier)}`;
   }
 
   if (source.type === "youtube" && source.video_id) {
-    embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(source.video_id)}`;
+    embedUrl =
+      `https://www.youtube-nocookie.com/embed/${encodeURIComponent(source.video_id)}`;
   }
 
-  if (!embedUrl) return;
+  if (!embedUrl || !movieFrame) return;
 
+  movieFrame.classList.remove("hidden");
   movieFrame.src = embedUrl;
+
   videoPlayer.classList.remove("hidden");
 
   if (rightsNote) {
-    rightsNote.textContent = "Playback provided by the authorized content source.";
+    rightsNote.textContent =
+      "Playback provided by the authorized content source.";
     rightsNote.classList.remove("hidden");
   }
 }
+
 // 4. TMDB API REQUEST
 async function tmdb(endpoint, params = {}) {
   if (
@@ -382,7 +437,16 @@ async function openMovie(movie) {
   if (movieFrame) {
     movieFrame.src = "";
   }
+const oldVideo = document.getElementById("commons-video");
 
+if (oldVideo) {
+  oldVideo.pause();
+  oldVideo.remove();
+}
+
+if (movieFrame) {
+  movieFrame.classList.remove("hidden");
+}
   if (watchBtn) {
     watchBtn.classList.remove("hidden");
     watchBtn.textContent = "▶ Play Movie";
