@@ -1,3 +1,17 @@
+
 {
-  "sources": []
+  "sources": [
+    {
+      "tmdb_id": 775,
+      "type": "commons",
+      "title": "A Trip to the Moon",
+      "creator": "Georges Méliès",
+      "year": 1902,
+      "video_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Le_Voyage_dans_la_Lune_%28Georges_M%C3%A9li%C3%A8s%2C_1902%29.ogv",
+      "rights_verified": true,
+      "license": "Public domain",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_Lune_(Georges_Méliès,_1902).ogv",
+      "attribution": "Georges Méliès (1861–1938), A Trip to the Moon (1902). Public-domain film via Wikimedia Commons."
+    }
+  ]
 }
