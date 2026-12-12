@@ -74,10 +74,17 @@
         <button id="save-btn" class="outline-btn" type="button">＋ My List</button>
       </div>
       <p id="rights-note" class="rights-note">Sample player uses a short public-domain demo clip, not the film shown above.</p>
-      <video id="video-player" class="video-player hidden" controls playsinline preload="none">
-        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
-        Your browser does not support video playback.
-      </video>
+     <div id="video-player" class="video-player hidden">
+  <iframe
+    id="movie-frame"
+    title="Movie player"
+    src=""
+    allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+    allowfullscreen
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin">
+  </iframe>
+</div>
     </div>
   </dialog>
 
