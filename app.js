@@ -494,15 +494,12 @@ if (saveBtn) {
   saveBtn.addEventListener("click", toggleMyList);
 }
 
-// Watch sample demo
-if (watchBtn && videoPlayer) {
+// Authorized movie playback will be connected here.
+if (watchBtn) {
   watchBtn.addEventListener("click", () => {
-    videoPlayer.classList.remove("hidden");
-    videoPlayer.play().catch(() => {
-      videoPlayer.controls = true;
-    });
+    if (!currentMovie) return;
 
-    rightsNote?.classList.remove("hidden");
+    openMovieSource(currentMovie.id);
   });
 }
 
